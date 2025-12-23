@@ -1,0 +1,28 @@
+---
+applications:
+- name: aicore-deploy-router
+  path: web
+  memory: 128M
+  buildpacks:
+    - nodejs_buildpack
+  command: node node_modules/@sap/approuter/approuter.js
+  random-route: true
+  services:
+    - aicore-deployment-client
+    - employee-uaa 
+    - aicore-destination-service
+  env:
+    # Set the destination definition
+    destinations: >
+      [
+         {
+          "name": "S3_STORAGE",
+          "url": "https://s3.amazonaws.com/hcp-8c1e295b-d8ec-49dc-b828-b0c11124e240",
+          "forwardAuthToken": true
+         },
+         {
+          "name": "VOICE_TO_INSIGHTS_API",
+          "url": "https://voice-to-insights-api.cfapps.us10-001.hana.ondemand.com",
+          "forwardAuthToken": true
+         }
+      ]

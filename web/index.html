@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Core & S3 Router</title>
+    <style>
+        body { font-family: "72", Arial, Helvetica, sans-serif; background-color: #f7f9fc; margin: 40px; }
+        .card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); max-width: 600px; margin: auto; }
+        h1 { color: #0064d1; }
+        .status { padding: 10px; border-radius: 4px; margin-top: 10px; font-weight: bold; }
+        .success { background: #e5faf2; color: #0b6332; }
+        button { background: #0064d1; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #004b9d; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>AppRouter Active</h1>
+        <p>Your SAP BTP AppRouter is running and authenticated.</p>
+        <hr>
+        <h3>Connection Tests:</h3>
+        <button onclick="testRoute('/aicore/health')">Check AI Core API</button>
+        <button onclick="testRoute('/s3/objects')">Check S3 Storage</button>
+        <div id="result" class="status">Click a button to test routing...</div>
+    </div>
+
+    <script>
+        async function testRoute(url) {
+            const resDiv = document.getElementById('result');
+            resDiv.innerText = "Testing " + url + "...";
+            try {
+                const response = await fetch(url);
+                if (response.ok) {
+                    resDiv.className = "status success";
+                    resDiv.innerText = "Success! " + url + " is reachable.";
+                } else {
+                    resDiv.className = "status";
+                    resDiv.innerText = "Error: " + response.status + " (Check Destination Config)";
+                }
+            } catch (err) {
+                resDiv.innerText = "Connection Failed: " + err.message;
+            }
+        }
+    </script>
+</body>
+</html>

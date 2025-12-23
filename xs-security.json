@@ -1,0 +1,25 @@
+{
+  "xsappname": "employee-MANUF",
+  "tenant-mode": "dedicated",
+  "oauth2-configuration": {
+    "redirect-uris": [
+      "https://*.ondemand.com/**",
+      "https://aicore-deploy-router-triumphant-hyrax-ql.cfapps.us10-001.hana.ondemand.com/login/callback"
+    ]
+  },  
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.user",
+      "description": "User scope"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "Token_Exchange_Role",
+      "description": "Role for testing",
+      "scope-references": [
+        "$XSAPPNAME.user"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "welcomeFile": "/index.html",
+  "authenticationMethod": "route",
+  "routes": [
+    {
+      "source": "^/voice-to-insights/(.*)$",
+      "target": "/$1",
+      "destination": "VOICE_TO_INSIGHTS_API",
+      "authenticationType": "xsuaa",
+      "csrfProtection": false
+    },
+    {
+      "source": "^/aicore/(.*)$",
+      "target": "/$1",
+      "destination": "AICORE_API",
+      "authenticationType": "xsuaa",
+      "csrfProtection": false
+    }
+  ]
+}
